@@ -228,7 +228,11 @@ check_dta_ascii <- function(data, version, label, call = caller_env()) {
 
   meta <- writer_meta(data, "stata")
   bad_text <- vapply(data, has_non_ascii_text, logical(1))
-  bad_format <- vapply(meta$vars, \(x) is_non_ascii(x$format), logical(1))
+  bad_format <- vapply(
+    meta$vars,
+    function(x) is_non_ascii(x$format),
+    logical(1)
+  )
   bad_vars <- bad_text | bad_format
   problems <- c(
     if (any(bad_vars)) "Problems: {.var {var_names(data, bad_vars)}}",
