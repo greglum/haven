@@ -355,6 +355,10 @@ test_that("can only write non-ASCII text in version 14 and later", {
 
   out <- roundtrip_file(vec, "dta", version = 14)
   expect_equal(zap_meta(out$string), vec$string)
+
+  ascii <- tibble(x = c("a", NA))
+  out <- roundtrip_file(ascii, "dta", version = 13)
+  expect_equal(zap_meta(out$x), c("a", ""))
 })
 
 test_that("can write single character variable names in older versions", {

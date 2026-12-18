@@ -67,3 +67,28 @@ void write_xpt_(
   writer.setFileLabel(label);
   writer.write();
 }
+
+static bool is_ascii(SEXP x) {
+  // Rf_charIsASCII() is false for NA
+  if (x == NA_STRING)
+    return true;
+#if R_VERSION >= R_Version(4, 5, 0)
+  return Rf_charIsASCII(x);
+#else
+  for (const char* p = CHAR(x); *p; ++p) {
+    if (static_cast<unsigned char>(*p) > 127)
+      return false;
+  }
+  return true;
+#endif
+}
+
+[[cpp11::register]]
+bool has_non_ascii_(cpp11::strings x) {
+  R_xlen_t n = x.size();
+  for (R_xlen_t i = 0; i < n; ++i) {
+    if (!is_ascii(STRING_ELT(x, i)))
+      return true;
+  }
+  return false;
+}

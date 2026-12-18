@@ -287,8 +287,7 @@ has_non_ascii_text <- function(x) {
 }
 
 is_non_ascii <- function(x) {
-  is.character(x) &&
-    any(grepl("[\\x80-\\xff]", x, perl = TRUE, useBytes = TRUE))
+  is.character(x) && has_non_ascii_(x)
 }
 
 # Stata stores value label values as 4-byte integers, with values above
