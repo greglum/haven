@@ -359,6 +359,11 @@ test_that("can only write non-ASCII text in version 14 and later", {
   ascii <- tibble(x = c("a", NA))
   out <- roundtrip_file(ascii, "dta", version = 13)
   expect_equal(zap_meta(out$x), c("a", ""))
+
+  unmarked <- rawToChar(as.raw(c(0xc3, 0xa9)))
+  expect_equal(Encoding(unmarked), "unknown")
+  expect_equal(has_non_ascii_(unmarked), TRUE)
+  expect_equal(has_non_ascii_(c("a", "", NA)), FALSE)
 })
 
 test_that("can write single character variable names in older versions", {
